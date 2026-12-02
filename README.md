@@ -55,7 +55,7 @@ recherche:   un stage de 4 à 5 semaines en développement ou en systèmes et r�
 ### Langages
 
 <p>
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,cs,php,python,java,cpp,bash,powershell&theme=dark" alt="Langages" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,cs,php,python,java,bash,powershell&theme=dark" alt="Langages" />
 </p>
 
 ### Développement web et mobile
