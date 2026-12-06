@@ -1,46 +1,46 @@
 <div align="center">
 
-<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 4 à 5 semaines." /></a>
+<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg?v=2" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 4 à 5 semaines." /></a>
 
 <br/><br/>
 
-<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/btn-portfolio.svg" height="46" alt="Portfolio : site, blog et version jeu 3D" /></a>&nbsp;
-<a href="https://linkedin.com/in/ernest-afaton-1280a4361/"><img src="./assets/btn-linkedin.svg" height="46" alt="LinkedIn : in/ernest-afaton" /></a>&nbsp;
-<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/btn-email.svg" height="46" alt="E-mail : ernestjesutinafaton@gmail.com" /></a>&nbsp;
-<a href="https://ernestjesutinafaton-maker.github.io/CV_Ernest_Afaton.pdf"><img src="./assets/btn-cv.svg" height="46" alt="CV en PDF" /></a>
+<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/btn-portfolio.svg?v=2" height="46" alt="Portfolio : site, blog et version jeu 3D" /></a>&nbsp;
+<a href="https://linkedin.com/in/ernest-afaton-1280a4361/"><img src="./assets/btn-linkedin.svg?v=2" height="46" alt="LinkedIn : in/ernest-afaton" /></a>&nbsp;
+<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/btn-email.svg?v=2" height="46" alt="E-mail : ernestjesutinafaton@gmail.com" /></a>&nbsp;
+<a href="https://ernestjesutinafaton-maker.github.io/CV_Ernest_Afaton.pdf"><img src="./assets/btn-cv.svg?v=2" height="46" alt="CV en PDF" /></a>
 
 </div>
 
 <br/>
 
-<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/stage.svg" width="100%" alt="Stage recherché : 4 à 5 semaines, en développement ou en systèmes et réseaux, à Lyon. Contact : ernestjesutinafaton@gmail.com" /></a>
+<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/stage.svg?v=2" width="100%" alt="Stage recherché : 4 à 5 semaines, en développement ou en systèmes et réseaux, à Lyon. Contact : ernestjesutinafaton@gmail.com" /></a>
 
 <br/><br/>
 
-<img src="./assets/title-experiences.svg" width="100%" alt="Expériences" />
+<img src="./assets/title-experiences.svg?v=2" width="100%" alt="Expériences" />
 
-<a href="https://ecopay-services.vercel.app"><img src="./assets/exp-ecopay.svg" width="100%" alt="ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs. Next.js, TypeScript, Supabase, PostgreSQL, FedaPay, CinetPay." /></a>
+<a href="https://ecopay-services.vercel.app"><img src="./assets/exp-ecopay.svg?v=2" width="100%" alt="ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs. Next.js, TypeScript, Supabase, PostgreSQL, FedaPay, CinetPay." /></a>
 
 <p align="center">
-  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. 4 commerces testeurs, synchronisation hors connexion." /></a>
-  <a href="https://metrics-services.vercel.app"><img src="./assets/exp-metrics.svg" width="49%" alt="Metrics AI, IA, en ligne : tuteur IA pour la création de contenus. Claude API, Next.js, FastAPI, Three.js." /></a>
-  <a href="https://cascade-arena.web.app"><img src="./assets/exp-cascade.svg" width="49%" alt="Cascade Arena, jeu, en ligne : apprendre le CSS en jouant. 1 050 niveaux, 25 cours, arène contre des bots, classement Elo." /></a>
-  <a href="https://github.com/ernestjesutinafaton-maker/readme-start"><img src="./assets/exp-readme.svg" width="49%" alt="readme-start, outil en ligne de commande publié sur npm : génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance." /></a>
-  <a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/exp-monde.svg" width="49%" alt="Le Monde d'Ernest, portfolio en ligne : portfolio et blog en français et en anglais, avec une version jeu, une île 3D à explorer et 5 boss. C# Blazor, Three.js, xUnit." /></a>
-  <img src="./assets/exp-stage-mydil.svg" width="49%" alt="InfraHub et NAS, stage chez MyDil d'avril à juin 2026 : plateforme de tickets avec rôles et escalade, et NAS auto-hébergé déployé seul, 99,9 % de disponibilité mesurée." />
+  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg?v=2" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. 4 commerces testeurs, synchronisation hors connexion." /></a>
+  <a href="https://metrics-services.vercel.app"><img src="./assets/exp-metrics.svg?v=2" width="49%" alt="Metrics AI, IA, en ligne : tuteur IA pour la création de contenus. Claude API, Next.js, FastAPI, Three.js." /></a>
+  <a href="https://cascade-arena.web.app"><img src="./assets/exp-cascade.svg?v=2" width="49%" alt="Cascade Arena, jeu, en ligne : apprendre le CSS en jouant. 1 050 niveaux, 25 cours, arène contre des bots, classement Elo." /></a>
+  <a href="https://github.com/ernestjesutinafaton-maker/readme-start"><img src="./assets/exp-readme.svg?v=2" width="49%" alt="readme-start, outil en ligne de commande publié sur npm : génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance." /></a>
+  <a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/exp-monde.svg?v=2" width="49%" alt="Le Monde d'Ernest, portfolio en ligne : portfolio et blog en français et en anglais, avec une version jeu, une île 3D à explorer et 5 boss. C# Blazor, Three.js, xUnit." /></a>
+  <img src="./assets/exp-stage-mydil.svg?v=2" width="49%" alt="InfraHub et NAS, stage chez MyDil d'avril à juin 2026 : plateforme de tickets avec rôles et escalade, et NAS auto-hébergé déployé seul, 99,9 % de disponibilité mesurée." />
 </p>
 
 <br/>
 
-<img src="./assets/title-tableau.svg" width="100%" alt="Tableau périodique des compétences" />
+<img src="./assets/title-tableau.svg?v=2" width="100%" alt="Tableau périodique des compétences" />
 
-<img src="./assets/periodic.svg" width="100%" alt="Compétences. IA et IoT : Claude API, MCP, Raspberry Pi, Arduino. Langages : HTML, CSS, JavaScript, TypeScript, C#, PHP, Python, Java, Bash, PowerShell. Web et mobile : Blazor, React, Next.js, Angular, Vue, Symfony, Laravel, Node.js, Express, NestJS, Flask, Django, FastAPI, Tailwind, Three.js, Vite, React Native, Expo, Tauri. Données : PostgreSQL, MySQL, SQLite, Supabase, Firebase, PowerSync. Systèmes et réseaux : Linux, Windows, Docker, Active Directory, Cisco, VRRP, Squid, GLPI, Tailscale, OpenMediaVault, Nextcloud. Outils : Git, GitHub Actions, Vercel. Méthodes et tests : Scrum, UML, GitHub Projects, Vitest, PHPUnit, impression 3D." />
+<img src="./assets/periodic.svg?v=2" width="100%" alt="Compétences. IA et IoT : Claude API, MCP, Raspberry Pi, Arduino. Langages : HTML, CSS, JavaScript, TypeScript, C#, PHP, Python, Java, Bash, PowerShell. Web et mobile : Blazor, React, Next.js, Angular, Vue, Symfony, Laravel, Node.js, Express, NestJS, Flask, Django, FastAPI, Tailwind, Three.js, Vite, React Native, Expo, Tauri. Données : PostgreSQL, MySQL, SQLite, Supabase, Firebase, PowerSync. Systèmes et réseaux : Linux, Windows, Docker, Active Directory, Cisco, VRRP, Squid, GLPI, Tailscale, OpenMediaVault, Nextcloud. Outils : Git, GitHub Actions, Vercel. Méthodes et tests : Scrum, UML, GitHub Projects, Vitest, PHPUnit, impression 3D." />
 
 <br/>
 
-<img src="./assets/title-signal.svg" width="100%" alt="Signal" />
+<img src="./assets/title-signal.svg?v=2" width="100%" alt="Signal" />
 
-<img src="./assets/signal.svg" width="100%" alt="Grille des contributions GitHub des 12 derniers mois et derniers événements publics" />
+<img src="./assets/signal.svg?v=2" width="100%" alt="Grille des contributions GitHub des 12 derniers mois et derniers événements publics" />
 
 <br/>
 
@@ -97,7 +97,7 @@
 <br/>
 
 <p align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Fin de la transmission. Merci de votre visite." />
+  <img src="./assets/footer.svg?v=2" width="100%" alt="Fin de la transmission. Merci de votre visite." />
 </p>
 
 <!-- Visuels générés par tools/build_assets.py ; le visuel « signal » est mis à jour chaque jour par .github/workflows/profile.yml -->
