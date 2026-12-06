@@ -29,10 +29,11 @@ FONTS = Path(__file__).resolve().parent / "fonts"
 USER = "ernestjesutinafaton-maker"
 
 C = dict(
-    bg="#070b16", panel="#0a1122", line="#1c2744", ink="#e9eef8", muted="#8d99b8",
-    dim="#56628c", cyan="#5ee7f7", blue="#7aa2ff", teal="#2dd4bf", amber="#ffb547",
-    coral="#ff7a90", lime="#c3f73a", green="#4ade80", grey="#a9b4cc", pink="#f7a8d8",
+    bg="#000000", panel="#0a0a0a", line="#232323", ink="#fafafa", muted="#a3a3a3",
+    dim="#666666", cyan="#ffffff", blue="#4d8dff", teal="#00e5ff", amber="#ffb800",
+    coral="#ff2d3d", lime="#b8ff00", green="#2cff7a", grey="#c8c8c8", pink="#ff4fd8",
 )
+HOT = C["coral"]  # la couleur « signature » : rouge très lumineux
 
 BASE_CSS = (
     "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}"
@@ -96,10 +97,18 @@ def tw(s, size=16, font="sg", wght=400, ls=0):
     return Font.get(font, wght).width(s, size, ls)
 
 
+GLOW_DEFS = (
+    '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/>'
+    '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    '<filter id="glow2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/>'
+    '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+)
+
+
 class Svg:
     def __init__(self, w, h, title):
         self.w, self.h, self.title = w, h, title
-        self.defs, self.body, self.css, self.glyphs = [], [], [], {}
+        self.defs, self.body, self.css, self.glyphs = [GLOW_DEFS], [], [], {}
 
     def add(self, *parts):
         self.body.extend(parts)
@@ -167,7 +176,7 @@ def pill(s, x, y, label, color, anchor="start", pulse=True):
     s.add(f'<rect x="{x}" y="{y}" width="{w:.1f}" height="26" rx="13" fill="{color}" '
           f'fill-opacity=".1" stroke="{color}" stroke-opacity=".45"/>')
     s.add(f'<circle cx="{x + 15}" cy="{y + 13}" r="4" fill="{color}"'
-          f'{" class=\"pulse\"" if pulse else ""}/>')
+          f' filter="url(#glow)"{" class=\"pulse\"" if pulse else ""}/>')
     s.text(x + 26, y + 17.5, label, 12, "jb", 700, color, ls=1.5)
     return w
 
@@ -203,10 +212,10 @@ def banner():
     s.defs.append('<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">'
                   f'<circle cx="2" cy="2" r="1" fill="{C["line"]}"/></pattern>')
     s.defs.append(f'<radialGradient id="halo" cx="880" cy="240" r="420" gradientUnits="userSpaceOnUse">'
-                  f'<stop offset="0" stop-color="{C["cyan"]}" stop-opacity=".16"/>'
-                  f'<stop offset=".55" stop-color="{C["blue"]}" stop-opacity=".05"/>'
-                  f'<stop offset="1" stop-color="{C["blue"]}" stop-opacity="0"/></radialGradient>')
-    grad(s, "nameg", [(0, C["cyan"]), (.55, C["blue"]), (1, C["teal"])])
+                  f'<stop offset="0" stop-color="{HOT}" stop-opacity=".16"/>'
+                  f'<stop offset=".5" stop-color="#ffffff" stop-opacity=".035"/>'
+                  f'<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>')
+    grad(s, "nameg", [(0, "#ffffff"), (1, "#6e6e6e")])
     s.add(f'<rect width="{W}" height="{H}" rx="22" fill="{C["bg"]}"/>',
           f'<rect width="{W}" height="{H}" rx="22" fill="url(#dots)" opacity=".7"/>',
           f'<rect width="{W}" height="{H}" rx="22" fill="url(#halo)"/>',
@@ -218,12 +227,12 @@ def banner():
         for y0, d in ((0, 1), (H, -1)):
             s.add(f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y0 + d * (10 if big else 5)}" '
                   f'stroke="{C["dim"]}" stroke-opacity="{.7 if big else .35}"/>')
-    s.text(60, 44, "ERNEST.LAB", 13, "jb", 700, C["cyan"], ls=3)
+    s.text(60, 44, "ERNEST.LAB", 13, "jb", 700, C["ink"], ls=3)
     s.text(60 + tw("ERNEST.LAB", 13, "jb", 700, 3) + 10, 44, "/ profil", 13, "jb", 400, C["dim"])
     s.text(W - 60, 44, "45.76°N · 4.84°E · LYON", 12, "jb", 400, C["dim"], "end", ls=1)
 
     # bloc texte
-    s.text(60, 132, "DÉVELOPPEUR · SCIENCE · IA", 14, "jb", 700, C["cyan"], ls=3)
+    s.text(60, 132, "DÉVELOPPEUR · SCIENCE · IA", 14, "jb", 700, HOT, ls=3, attrs='filter="url(#glow)"')
     s.text(56, 226, "Ernest", 100, "sg", 700, C["ink"], ls=-2)
     s.defs.append('<mask id="mname">' + s.text(56, 322, "Afaton", 100, "sg", 700, "#fff", ls=-2, ret=True) + "</mask>")
     s.add('<rect x="40" y="230" width="420" height="110" fill="url(#nameg)" mask="url(#mname)"/>')
@@ -236,9 +245,9 @@ def banner():
     for i, (rx, ry, rot, dur) in enumerate(((300, 86, -14, 9), (250, 118, 24, 12))):
         orbit = f"M{cx - rx},{cy} a{rx},{ry} 0 1,0 {2 * rx},0 a{rx},{ry} 0 1,0 {-2 * rx},0"
         s.add(f'<g transform="rotate({rot} {cx} {cy})">'
-              f'<path d="{orbit}" fill="none" stroke="{C["blue"]}" stroke-opacity=".28" stroke-dasharray="2 7"/>'
-              f'<circle r="7" fill="{C["cyan"]}" fill-opacity=".18"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{orbit}"/></circle>'
-              f'<circle r="3" fill="{C["cyan"]}"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{orbit}"/></circle></g>')
+              f'<path d="{orbit}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="2 7"/>'
+              f'<circle r="7" fill="{HOT}" fill-opacity=".35" filter="url(#glow)"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{orbit}"/></circle>'
+              f'<circle r="3" fill="{HOT}" filter="url(#glow)"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{orbit}"/></circle></g>')
 
     # réseau de neurones
     xs, counts, gap = [700, 810, 920, 1030], [4, 5, 5, 3], 60
@@ -247,18 +256,18 @@ def banner():
         for p in a:
             for q in b:
                 s.add(f'<line x1="{p[0]}" y1="{p[1]:.0f}" x2="{q[0]}" y2="{q[1]:.0f}" '
-                      f'stroke="{C["cyan"]}" stroke-opacity=".1"/>')
+                      f'stroke="#ffffff" stroke-opacity=".08"/>')
     rnd = random.Random(7)
     for i in range(7):
         pts = [layer[rnd.randrange(len(layer))] for layer in layers]
         d = "M" + " L".join(f"{x},{y:.0f}" for x, y in pts)
-        s.add(f'<path d="{d}" fill="none" stroke="{C["cyan"]}" stroke-opacity=".32" stroke-width="1.2"/>')
-        s.add(f'<g><circle r="7" fill="{C["cyan"]}" fill-opacity=".22"/><circle r="2.8" fill="#fff"/>'
+        s.add(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.2"/>')
+        s.add(f'<g filter="url(#glow)"><circle r="7" fill="{HOT}" fill-opacity=".4"/><circle r="2.8" fill="{HOT}"/>'
               f'<animateMotion dur="3.2s" begin="-{i * .46:.2f}s" repeatCount="indefinite" path="{d}"/></g>')
     for li, layer in enumerate(layers):
         for j, (x, y) in enumerate(layer):
-            s.add(f'<circle cx="{x}" cy="{y:.0f}" r="10" fill="{C["bg"]}" stroke="{C["cyan"]}" stroke-opacity=".8" stroke-width="1.5"/>'
-                  f'<circle cx="{x}" cy="{y:.0f}" r="4" fill="{C["cyan"]}" class="flick" '
+            s.add(f'<circle cx="{x}" cy="{y:.0f}" r="10" fill="{C["bg"]}" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.5"/>'
+                  f'<circle cx="{x}" cy="{y:.0f}" r="4" fill="#ffffff" class="flick" '
                   f'style="animation-delay:{(li * 0.55 + j * 0.37) % 3.2:.2f}s"/>')
     for (x, y), label in zip(layers[0], ("curiosité", "rigueur", "café", "science")):
         s.text(x - 22, y + 4.5, label, 13, "jb", 400, C["muted"], "end")
@@ -269,7 +278,7 @@ def banner():
               f'<rect x="{x + 22}" y="{y + 5:.0f}" width="0" height="4" rx="2" fill="url(#nameg)">'
               f'<animate attributeName="width" values="0;{width};{width}" keyTimes="0;.4;1" dur="4s" '
               f'begin="{k * .3}s" repeatCount="indefinite"/></rect>')
-    s.text(860, 430, "y = σ(Wx + b)", 15, "jb", 400, C["blue"], "middle")
+    s.text(860, 430, "y = σ(Wx + b)", 15, "jb", 400, HOT, "middle", attrs='filter="url(#glow)"')
     s.text(W - 60, 458, "fig. 1 — réseau de neurones, 4 couches", 11, "jb", 400, C["dim"], "end")
     s.save("banner.svg")
 
@@ -303,7 +312,7 @@ def buttons():
                   f'<line x1="27" y1="30" x2="35" y2="30" {st}/><line x1="27" y1="35" x2="33" y2="35" {st}/>')
         s.text(64, 28, label, 19, "sg", 700, C["ink"])
         s.text(64, 46, sub, 12, "jb", 400, C["muted"])
-        s.text(W - 18, 36, "↗", 18, "jb", 400, C["cyan"], "end")
+        s.text(W - 18, 36, "↗", 18, "jb", 400, C["ink"], "end")
         s.save(f"btn-{key}.svg")
 
 
@@ -354,13 +363,13 @@ def title(key, num, label):
     W, H = 1200, 76
     s = Svg(W, H, label)
     frame(s, 0, 0, W, H, 16)
-    grad(s, "bar", [(0, C["cyan"]), (1, C["blue"])], 0, 1)
+    grad(s, "bar", [(0, "#ffffff"), (1, HOT)], 0, 1)
     s.add('<rect x="24" y="22" width="4" height="32" rx="2" fill="url(#bar)"/>')
-    s.text(44, 47, num, 14, "jb", 700, C["cyan"])
+    s.text(44, 47, num, 14, "jb", 700, HOT, attrs='filter="url(#glow)"')
     end = 84 + s.text(84, 48, label.upper(), 26, "sg", 700, C["ink"], ls=2)
     x0, x1 = end + 40, W - 120
     rnd = random.Random(key)
-    grad(s, "spec", [(0, C["cyan"]), (.5, C["blue"]), (1, C["teal"])])
+    grad(s, "spec", [(0, "#4a4a4a"), (.6, "#ffffff"), (1, HOT)])
     bars = []
     for i, x in enumerate(range(int(x0), x1, 6)):
         env = math.sin(math.pi * (x - x0) / (x1 - x0)) ** .6
@@ -381,7 +390,7 @@ def featured():
     W, H = 1200, 340
     s = Svg(W, H, "Expérience 01, ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité "
                   "des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs.")
-    frame(s, 0, 0, W, H, 20, ("78%", "50%", "40%", C["cyan"]))
+    frame(s, 0, 0, W, H, 20, ("78%", "50%", "40%", HOT))
     w = s.text(40, 50, "EXP-01", 13, "jb", 700, C["dim"], ls=2)
     s.text(40 + w + 14, 50, "[SAAS · FINTECH]", 13, "jb", 700, C["cyan"], ls=1)
     pill(s, 40 + w + 14 + tw("[SAAS · FINTECH]", 13, "jb", 700, 1) + 16, 32, "EN TEST", STATUS["EN TEST"])
@@ -390,7 +399,7 @@ def featured():
     s.text(40, 186, "écoles privées d'Afrique de l'Ouest, par Mobile Money.", 18, "sg", 400, C["muted"])
     for i, (big, cap) in enumerate((("7", "pays visés"), ("5", "testeurs actifs"), ("2", "passerelles de paiement"))):
         x = 40 + i * 190
-        s.text(x, 248, big, 46, "sg", 700, C["cyan"])
+        s.text(x, 248, big, 46, "sg", 700, HOT, attrs='filter="url(#glow)"')
         s.text(x, 272, cap, 12, "jb", 400, C["muted"])
     x = 40
     for chip in ("Next.js", "TypeScript", "Supabase", "PostgreSQL", "FedaPay", "CinetPay"):
@@ -407,16 +416,16 @@ def featured():
     s.add(f'<ellipse cx="{hx}" cy="{hy}" rx="170" ry="105" fill="none" stroke="{C["blue"]}" stroke-opacity=".25" stroke-dasharray="2 6"/>')
     for k, (sx, sy) in enumerate(sats):
         d = f"M{sx:.0f},{sy:.0f} L{hx},{hy}"
-        s.add(f'<path d="{d}" stroke="{C["cyan"]}" stroke-opacity=".25" stroke-dasharray="3 5" class="dash"/>')
-        s.add(f'<g><circle r="6" fill="{C["amber"]}" fill-opacity=".25"/><circle r="2.6" fill="{C["amber"]}"/>'
+        s.add(f'<path d="{d}" stroke="#ffffff" stroke-opacity=".25" stroke-dasharray="3 5" class="dash"/>')
+        s.add(f'<g filter="url(#glow)"><circle r="6" fill="{HOT}" fill-opacity=".35"/><circle r="2.6" fill="{HOT}"/>'
               f'<animateMotion dur="2.6s" begin="-{k * .37:.2f}s" repeatCount="indefinite" path="{d}"/></g>')
-        s.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="11" fill="{C["panel"]}" stroke="{C["cyan"]}" stroke-width="1.5"/>'
-              f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="{C["cyan"]}" class="flick" style="animation-delay:{k * .45:.2f}s"/>')
-    s.add(f'<circle cx="{hx}" cy="{hy}" r="40" fill="{C["cyan"]}" fill-opacity=".07" stroke="{C["cyan"]}" stroke-opacity=".5"/>'
-          f'<circle cx="{hx}" cy="{hy}" r="40" fill="none" stroke="{C["cyan"]}" stroke-opacity=".5">'
+        s.add(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="11" fill="{C["panel"]}" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>'
+              f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="#ffffff" class="flick" style="animation-delay:{k * .45:.2f}s"/>')
+    s.add(f'<circle cx="{hx}" cy="{hy}" r="40" fill="{HOT}" fill-opacity=".1" stroke="{HOT}" stroke-opacity=".8" filter="url(#glow)"/>'
+          f'<circle cx="{hx}" cy="{hy}" r="40" fill="none" stroke="{HOT}" stroke-opacity=".5">'
           f'<animate attributeName="r" values="40;62" dur="2.6s" repeatCount="indefinite"/>'
           f'<animate attributeName="stroke-opacity" values=".5;0" dur="2.6s" repeatCount="indefinite"/></circle>')
-    s.text(hx, hy + 7, "₣", 24, "sg", 700, C["cyan"], "middle")
+    s.text(hx, hy + 7, "₣", 24, "sg", 700, "#ffffff", "middle")
     s.text(hx, 286, "fig. 2 — 7 pays reliés · paiement Mobile Money", 11, "jb", 400, C["dim"], "middle")
     s.save("exp-ecopay.svg")
 
@@ -454,7 +463,7 @@ def card(key, num, tag, status, name, desc, metric, cap, link, accent):
     for i, line in enumerate(desc):
         s.text(28, 130 + i * 22, line, 15.5, "sg", 400, C["muted"])
     s.add(f'<line x1="28" y1="184" x2="{W - 28}" y2="184" stroke="{C["line"]}"/>')
-    s.text(28, 226, metric, 32, "sg", 700, accent)
+    s.text(28, 226, metric, 32, "sg", 700, accent, attrs='filter="url(#glow)"')
     s.text(28, 248, cap, 11.5, "jb", 400, C["muted"])
     s.text(W - 28, 248, link, 11.5, "jb", 400, C["cyan"] if "↗" in link else C["dim"], "end")
     molecule(s, W - 70, 216, key, accent, .9)
@@ -507,11 +516,11 @@ def periodic():
 
     def tile(x, y, num, sym, name, color, delay, me=False):
         s.add(f'<rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="6" fill="{color}" '
-              f'fill-opacity="{.22 if me else .08}" stroke="{color}" stroke-opacity="{.9 if me else .4}"/>')
+              f'fill-opacity="{.16 if me else .05}" stroke="{color}" stroke-opacity="{.95 if me else .5}"/>')
         s.add(f'<rect x="{x}" y="{y}" width="{TW}" height="{TH}" rx="6" fill="none" stroke="{color}" '
               f'stroke-width="2" opacity="0" style="animation:glow 9s ease-in-out {delay:.2f}s infinite"/>')
         s.text(x + 6, y + 14, str(num), 9, "jb", 400, C["muted"])
-        s.text(x + TW / 2, y + 45, sym, 22, "sg", 700, color, "middle")
+        s.text(x + TW / 2, y + 45, sym, 22, "sg", 700, color, "middle", attrs='filter="url(#glow)"')
         s.text(x + TW / 2, y + 61, name, 8.5, "jb", 400, C["ink"], "middle")
 
     def pos(r, c):
@@ -619,13 +628,13 @@ def signal():
     H = gy + 7 * (CELL + GAP) + 50 + 32 * max(len(rows), 1) + 40
     s = Svg(W, H, f"Activité GitHub : {total} contributions sur les 12 derniers mois, et derniers événements publics")
     frame(s, 0, 0, W, H, 20, ("50%", "30%", "60%", C["cyan"]))
-    w = s.text(40, 66, f"{total:,}".replace(",", " "), 46, "sg", 700, C["cyan"])
+    w = s.text(40, 66, f"{total:,}".replace(",", " "), 46, "sg", 700, C["ink"])
     s.text(40 + w + 14, 64, "contributions · 12 derniers mois", 13, "jb", 400, C["muted"])
     s.text(W - 40, 64, f"MAJ {dt.date.today():%d.%m.%Y}", 12, "jb", 700, C["dim"], "end", ls=2)
 
     counts = sorted(d["contributionCount"] for w_ in weeks for d in w_["contributionDays"] if d["contributionCount"])
     qs = [counts[int(len(counts) * f)] for f in (.25, .5, .75)] if counts else [1, 2, 3]
-    shades = ["#0e1630", "#0f4a5e", "#13859c", "#2cc3da", "#9cf6ff"]
+    shades = ["#121212", "#3a3a3a", "#7a7a7a", "#c6c6c6", "#ffffff"]
     months = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
     cells, last_month = [], None
     width = len(weeks) * (CELL + GAP)
@@ -644,8 +653,8 @@ def signal():
     s.add("".join(cells))
     gh_ = 7 * (CELL + GAP) - GAP
     s.defs.append(f'<clipPath id="hm"><rect x="{gx}" y="{gy}" width="{width}" height="{gh_}"/></clipPath>')
-    s.defs.append(f'<linearGradient id="scan"><stop offset="0" stop-color="{C["cyan"]}" stop-opacity="0"/>'
-                  f'<stop offset="1" stop-color="{C["cyan"]}" stop-opacity=".35"/></linearGradient>')
+    s.defs.append(f'<linearGradient id="scan"><stop offset="0" stop-color="{HOT}" stop-opacity="0"/>'
+                  f'<stop offset="1" stop-color="{HOT}" stop-opacity=".5"/></linearGradient>')
     s.add(f'<g clip-path="url(#hm)"><rect y="{gy}" width="80" height="{gh_}" fill="url(#scan)">'
           f'<animate attributeName="x" from="{gx - 80}" to="{gx + width}" dur="7s" repeatCount="indefinite"/></rect></g>')
 
@@ -679,12 +688,12 @@ def footer():
     msg = "> fin de la transmission · merci de votre visite"
     w = tw(msg, 15, "jb")
     x = (W - w) / 2
-    s.text(x, 60, msg, 15, "jb", 400, C["cyan"])
-    s.add(f'<rect x="{x + w + 6:.1f}" y="45" width="9" height="19" fill="{C["cyan"]}" class="blink"/>')
+    s.text(x, 60, msg, 15, "jb", 400, C["ink"])
+    s.add(f'<rect x="{x + w + 6:.1f}" y="45" width="9" height="19" fill="{HOT}" class="blink"/>')
     orbit = "M560,92 a40,8 0 1,0 80,0 a40,8 0 1,0 -80,0"
-    s.add(f'<path d="{orbit}" fill="none" stroke="{C["blue"]}" stroke-opacity=".35" stroke-dasharray="2 4"/>'
-          f'<circle cx="600" cy="92" r="3.5" fill="{C["blue"]}"/>'
-          f'<circle r="2.2" fill="{C["cyan"]}"><animateMotion dur="3s" repeatCount="indefinite" path="{orbit}"/></circle>')
+    s.add(f'<path d="{orbit}" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-dasharray="2 4"/>'
+          f'<circle cx="600" cy="92" r="3.5" fill="#ffffff"/>'
+          f'<circle r="2.2" fill="{HOT}" filter="url(#glow)"><animateMotion dur="3s" repeatCount="indefinite" path="{orbit}"/></circle>')
     s.save("footer.svg")
 
 
