@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_assets as ba  # noqa: E402
@@ -18,11 +18,22 @@ import build_maquette as bm  # noqa: E402
 import personnages as P  # noqa: E402
 from build_assets import Svg, tw  # noqa: E402
 from build_maquette import (AMBER, BG, BLUE, CYAN, DIM, GLOW, GREEN, INK, LIME, MUTED, PINK,  # noqa: E402
-                            RED, border, frame, halftone, pill)
+                            RED, border, frame, halftone)
 
+TEXT = "#d6d6d6"
 OUT = ba.ROOT / "assets"
 ba.ASSETS = OUT
 FONDS = P.SRC / "fonds"
+
+
+def pill(s, x, y, label, color, anchor="start"):
+    """Badge plein, couleur vive, texte noir."""
+    w = 32 + tw(label, 12, "st", 400, 1.5)
+    if anchor == "end":
+        x -= w
+    s.add(f'<rect x="{x}" y="{y}" width="{w:.1f}" height="24" rx="12" fill="{color}"/>'
+          f'<circle cx="{x + 13}" cy="{y + 12}" r="3.6" fill="#050505" class="pulse"/>')
+    s.text(x + 25, y + 16, label, 12, "st", 400, "#050505", ls=1.5, attrs='stroke="#050505" stroke-width=".35"')
 
 
 def hexrgb(c):
@@ -60,12 +71,18 @@ def art(key, color, size, flip=False, left=.5, bottom=0.0, glow=.55, scale=1.0, 
     """Illustration d'un projet : personnage à droite, halo de couleur, fondu à gauche pour le texte."""
     W, H = size
     canvas = Image.new("RGB", size, (0, 0, 0))
-    canvas = screen(canvas, glow_layer(size, (W * .72, H * .38), W * .62, color, glow))
     side = int(H * scale)
+    # le halo entoure le personnage mais ne passe pas sur son visage
+    cx, cy = W - side + offset[0] + side * .5, offset[1] + side * .46
+    hole = Image.new("L", size, 0)
+    ImageDraw.Draw(hole).ellipse((cx - side * .30, cy - side * .38, cx + side * .30, cy + side * .44), fill=255)
+    keep = 1 - np.asarray(hole.filter(ImageFilter.GaussianBlur(side * .07)), dtype="float32")[..., None] / 255
+    halo = np.asarray(glow_layer(size, (W * .72, H * .38), W * .62, color, glow), dtype="float32") * keep
+    canvas = screen(canvas, Image.fromarray(halo.astype("uint8")))
     ch = P.character(key)
     if flip:
         ch = ImageOps.mirror(ch)
-    ch = ch.resize((side, side), Image.LANCZOS)
+    ch = ch.resize((side, side), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.1, 80, 2))
     if vig:
         ch = vignette(ch)
     x, y = W - side + offset[0], offset[1]
@@ -110,20 +127,23 @@ def featured():
                   "d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs.")
     frame(s, W, H)
     s.add('<g clip-path="url(#clip)">')
-    embed(s, art("07", RED, (1800, 570), left=.5, bottom=.0, glow=.6, scale=1.0), W, H, q=82)
+    embed(s, art("07", RED, (2320, 735), left=.5, bottom=.0, glow=.62, scale=1.0, vig=False), W, H, q=88)
     s.add("</g>")
     border(s, W, H)
     s.text(44, 52, "01", 14, "st", 400, RED, ls=2, attrs=GLOW)
-    s.text(76, 52, "[SAAS · FINTECH]", 13, "st", 400, MUTED, ls=2)
+    s.text(76, 52, "[SAAS · FINTECH]", 13, "st", 400, RED, ls=2)
     pill(s, 44, 64, "EN TEST", AMBER)
     s.text(40, 226, "ÉCOPAY", 150, "bn", 400, INK, ls=2)
-    s.text(44, 266, "Gestion et encaissement des frais de scolarité des écoles privées", 17, "sg", 400, MUTED)
-    s.text(44, 290, "d'Afrique de l'Ouest, par Mobile Money.", 17, "sg", 400, MUTED)
+    s.text(44, 266, "Gestion et encaissement des frais de scolarité des écoles privées", 17, "sg", 400, TEXT)
+    s.text(44, 290, "d'Afrique de l'Ouest, par Mobile Money.", 17, "sg", 400, TEXT)
     for i, (big, cap) in enumerate((("7", "PAYS VISÉS"), ("5", "TESTEURS ACTIFS"), ("2", "PASSERELLES"))):
         x = 44 + i * 190
         s.text(x, 346, big, 58, "bn", 400, RED, attrs=GLOW)
-        s.text(x + tw(big, 58, "bn") + 10, 346, cap, 12, "st", 400, MUTED, ls=2)
-    s.text(W - 44, 56, "ecopay-services.vercel.app ↗", 12, "jb", 400, INK, "end", ls=1)
+        s.text(x + tw(big, 58, "bn") + 10, 346, cap, 12, "st", 400, INK, ls=2)
+    link = "ecopay-services.vercel.app ↗"
+    lw = tw(link, 12, "jb", 400, 1) + 26
+    s.add(f'<rect x="{W - 31 - lw:.1f}" y="40" width="{lw:.1f}" height="24" rx="12" fill="{RED}"/>')
+    s.text(W - 44, 56, link, 12, "jb", 400, "#050505", "end", ls=1)
     s.save("exp-ecopay.svg")
 
 
@@ -139,7 +159,7 @@ CARDS = [
      ["Apprendre le CSS en jouant,", "classement Elo."], "1 050", "NIVEAUX · 25 COURS", "cascade-arena.web.app ↗"),
     ("readme", "05", "CLI · NPM", "PUBLIÉ", "#2e9bff", ["README-START"], "01", {},
      ["Génère un README complet", "à partir d'un projet."], "12", "ÉCOSYSTÈMES · 0 DÉPENDANCE", "readme-start ↗"),
-    ("monde", "06", "PORTFOLIO · 3D", "EN LIGNE", CYAN, ["LE MONDE", "D'ERNEST"], "05", {},
+    ("monde", "06", "PORTFOLIO · 3D", "EN LIGNE", CYAN, ["LE MONDE", "D'ERNEST"], "05", {"left": .32},
      ["Portfolio et jeu : une île 3D", "à explorer, 5 boss."], "5", "BOSS · C# BLAZOR", "ernestjesutinafaton-maker.github.io ↗"),
     ("mydil", "07", "STAGE · INFRA", "LIVRÉ", RED, ["INFRAHUB", "& NAS"], "02", {"flip": True},
      ["Tickets avec rôles et un NAS", "auto-hébergé, déployé seul."], "99,9 %", "DE DISPONIBILITÉ MESURÉE", "MyDil · avril – juin 2026"),
@@ -151,11 +171,11 @@ def card(key, num, tag, status, color, name, char, opts, desc, metric, cap, link
     s = Svg(W, H, f"Projet {num}, {' '.join(name).title()}, {tag.lower()}, {status.lower()} : {' '.join(desc)} {metric} {cap.lower()}.")
     frame(s, W, H)
     s.add('<g clip-path="url(#clip)">')
-    embed(s, art(char, color, (885, 540), left=.55, **opts), W, H, q=80)
+    embed(s, art(char, color, (1180, 720), **{"left": .55, **opts}), W, H, q=88)
     s.add("</g>")
     border(s, W, H)
     s.text(28, 40, num, 13, "st", 400, color, ls=2, attrs=GLOW)
-    s.text(56, 40, f"[{tag}]", 12, "st", 400, MUTED, ls=2)
+    s.text(56, 40, f"[{tag}]", 12, "st", 400, color, ls=2)
     pill(s, W - 24, 24, status, color, "end")
     one = len(name) == 1
     ys = [128] if one else [106, 160]
@@ -163,11 +183,11 @@ def card(key, num, tag, status, color, name, char, opts, desc, metric, cap, link
         s.text(26, y, line, 70 if len(line) <= 10 else 58, "bn", 400, INK, ls=1)
     d0 = 160 if one else 192
     for i, line in enumerate(desc):
-        s.text(28, d0 + i * 20, line, 14.5, "sg", 400, MUTED)
-    s.text(28, d0 + 46, link, 11, "jb", 400, INK if "↗" in link else DIM, ls=1)
+        s.text(28, d0 + i * 20, line, 14.5, "sg", 400, TEXT)
+    s.text(28, d0 + 46, link, 11, "jb", 400, color, ls=1)
     s.add(f'<line x1="28" y1="262" x2="{W - 28}" y2="262" stroke="#262626"/>')
     s.text(28, 312, metric, 52, "bn", 400, color, attrs=GLOW)
-    s.text(28, 336, cap, 11, "st", 400, MUTED, ls=2)
+    s.text(28, 336, cap, 11, "st", 400, INK, ls=2)
     s.save("exp-stage-mydil.svg" if key == "mydil" else f"exp-{key}.svg")
 
 

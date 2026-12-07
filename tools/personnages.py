@@ -41,7 +41,7 @@ def _color_bg(im, tol):
 
 
 def process(name, ranges, color, smin=.35, vmin=.2, bg_tol=None, dark_bg=False,
-            contrast=1.25, gain=1.35, halo=1.0, size=720, bg_grow=0, invert=False, dark_lo=70, bg_global=False, bg_halo=False):
+            contrast=1.25, gain=1.35, halo=1.0, size=720, bg_grow=0, invert=False, dark_lo=70, bg_global=False, bg_halo=False, lift=1.0):
     im = Image.open(SRC / "personnages" / name).convert("RGB")
     im = ImageOps.fit(im, (size, size), Image.LANCZOS)
     bg = (_color_bg(im, bg_tol) if bg_global else _flood_bg(im, bg_tol)) if bg_tol else None
@@ -57,6 +57,8 @@ def process(name, ranges, color, smin=.35, vmin=.2, bg_tol=None, dark_bg=False,
     ga = np.asarray(gray, dtype=np.float32)
     if dark_bg:  # fond gris : on l'écrase vers le noir (courbe en S)
         ga = np.clip((ga - dark_lo) / (255 - dark_lo), 0, 1) ** 1.5 * 255
+    if lift != 1.0:  # < 1 : éclaircit les gris sans toucher au noir
+        ga = (ga / 255) ** lift * 255
     if invert:
         ga = 255 - ga
         ga = np.clip((ga - 12) / 243, 0, 1) ** 1.15 * 255
@@ -114,7 +116,7 @@ CHARS = {
     "04": dict(name="personnage-04-cheveux-roses-visage-blesse.jpg", ranges=[(300, 360), (0, 10)], color="#ff4fd0", smin=.07, vmin=.55),
     "05": dict(name="personnage-05-noir-et-blanc-oeil-cyan.jpg", ranges=[(165, 205)], color="#00e5ff", smin=.4, vmin=.4, invert=True),
     "06": dict(name="personnage-06-yeux-bleus-lumineux-signature-artiste.jpg", ranges=[(200, 245)], color="#3d7bff", smin=.45, vmin=.4, dark_bg=True, dark_lo=125),
-    "07": dict(name="personnage-07-yeux-rouges-boucles-lumineuses.jpg", ranges=[(345, 360), (0, 12)], color="#ff2a3a", smin=.45, vmin=.35),
+    "07": dict(name="personnage-07-yeux-rouges-boucles-lumineuses.jpg", ranges=[(345, 360), (0, 12)], color="#ff2a3a", smin=.55, vmin=.6, halo=.3, gain=1.1, contrast=1.1, lift=.68),
 }
 
 
