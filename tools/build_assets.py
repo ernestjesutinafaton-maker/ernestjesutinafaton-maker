@@ -53,11 +53,11 @@ BASE_CSS = (
 
 class Font:
     _cache = {}
-    FILES = {"sg": "SpaceGrotesk.ttf", "jb": "JetBrainsMono.ttf"}
+    FILES = {"sg": "SpaceGrotesk.ttf", "jb": "JetBrainsMono.ttf", "bn": "BebasNeue.ttf", "st": "ShareTechMono.ttf"}
 
     def __init__(self, family, wght):
         tt = TTFont(FONTS / self.FILES[family])
-        self.tt = instancer.instantiateVariableFont(tt, {"wght": wght})
+        self.tt = instancer.instantiateVariableFont(tt, {"wght": wght}) if "fvar" in tt else tt
         self.gs = self.tt.getGlyphSet()
         self.cmap = self.tt.getBestCmap()
         self.hmtx = self.tt["hmtx"]
