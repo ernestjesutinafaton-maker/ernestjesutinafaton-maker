@@ -74,22 +74,9 @@ def art(key, color, size, flip=False, left=.5, bottom=0.0, glow=.55, scale=1.0, 
 
 
 def hero_image(W=1800, H=780):
-    canvas = Image.new("RGB", (W, H), (0, 0, 0))
-    # montagnes en bas, très légères, avec un fondu vers le haut et la gauche
-    m = Image.open(FONDS / "fond-montagnes-noir-blanc.jpg").convert("L")
-    m = ImageOps.fit(m, (W, int(W * m.height / m.width)), Image.LANCZOS)
-    m = m.crop((0, m.height - int(H * .75), W, m.height)).convert("RGB")
-    m = P.fade(m, left=.55, top=.55)
-    m = Image.eval(m, lambda v: int(v * .7))
-    canvas = place(canvas, m, 0, H - m.height)
-    # nuages et lune, en transparence (lumière), côté droit et haut
-    c = Image.open(FONDS / "fond-lune-nuages.jpg").convert("L")
-    c = ImageOps.fit(c, (W, H), Image.LANCZOS).convert("RGB")
-    c = P.fade(c, left=.7, bottom=.7)
-    c = Image.eval(c, lambda v: int(v * .55))
-    canvas = screen(canvas, c)
-    canvas = screen(canvas, glow_layer((W, H), (W * .8, H * .35), W * .5, "#ffffff", .16))
-    return canvas
+    """Lune vive derrière les montagnes (voir hero_lune.py)."""
+    import hero_lune
+    return hero_lune.build(W, H, moon=(.64, .40), r=96, peak_at=.84)
 
 
 def embed(s, im, w, h, x=0, y=0, q=82):
@@ -104,14 +91,13 @@ def banner():
     frame(s, W, H, 18)
     s.add('<g clip-path="url(#clip)">')
     embed(s, hero_image(), W, H, q=80)
-    bm.sparks(s, 700, 40, 460, 420, RED, 3, 12)
     s.add("</g>")
     border(s, W, H, 18)
     s.text(56, 70, "// PROFIL", 14, "st", 400, RED, ls=4, attrs=GLOW)
     s.text(W - 40, 70, "LYON · 45.76°N 4.84°E", 12, "st", 400, DIM, "end", ls=2)
     s.text(58, 112, "DÉVELOPPEUR WEB · MOBILE · SYSTÈMES", 15, "st", 400, MUTED, ls=3)
     s.text(52, 290, "ERNEST", 210, "bn", 400, INK, ls=2)
-    s.text(52, 448, "AFATON", 210, "bn", 400, "none", ls=2, attrs='stroke="#fafafa" stroke-width="2.4"')
+    s.text(52, 448, "AFATON", 210, "bn", 400, "none", ls=2, attrs='stroke="#fafafa" stroke-width="4"')
     pill(s, 58, 470, "DISPONIBLE · STAGE DE 4 À 5 SEMAINES", GREEN)
     s.save("banner.svg")
 
