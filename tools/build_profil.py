@@ -76,7 +76,7 @@ def art(key, color, size, flip=False, left=.5, bottom=0.0, glow=.55, scale=1.0, 
 def hero_image(W=1800, H=780):
     """Lune vive derrière les montagnes (voir hero_lune.py)."""
     import hero_lune
-    return hero_lune.build(W, H, moon=(.64, .40), r=96, peak_at=.84)
+    return hero_lune.build(W, H)
 
 
 def embed(s, im, w, h, x=0, y=0, q=82):
