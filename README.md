@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg?v=2" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 4 à 5 semaines." /></a>
+<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg?v=3" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 4 à 5 semaines." /></a>
 
 <br/><br/>
 
@@ -19,15 +19,15 @@
 
 <img src="./assets/title-experiences.svg?v=2" width="100%" alt="Expériences" />
 
-<a href="https://ecopay-services.vercel.app"><img src="./assets/exp-ecopay.svg?v=2" width="100%" alt="ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs. Next.js, TypeScript, Supabase, PostgreSQL, FedaPay, CinetPay." /></a>
+<a href="https://ecopay-services.vercel.app"><img src="./assets/exp-ecopay.svg?v=3" width="100%" alt="ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs. Next.js, TypeScript, Supabase, PostgreSQL, FedaPay, CinetPay." /></a>
 
 <p align="center">
-  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg?v=2" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. 4 commerces testeurs, synchronisation hors connexion." /></a>
-  <a href="https://metrics-services.vercel.app"><img src="./assets/exp-metrics.svg?v=2" width="49%" alt="Metrics AI, IA, en ligne : tuteur IA pour la création de contenus. Claude API, Next.js, FastAPI, Three.js." /></a>
-  <a href="https://cascade-arena.web.app"><img src="./assets/exp-cascade.svg?v=2" width="49%" alt="Cascade Arena, jeu, en ligne : apprendre le CSS en jouant. 1 050 niveaux, 25 cours, arène contre des bots, classement Elo." /></a>
-  <a href="https://github.com/ernestjesutinafaton-maker/readme-start"><img src="./assets/exp-readme.svg?v=2" width="49%" alt="readme-start, outil en ligne de commande publié sur npm : génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance." /></a>
-  <a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/exp-monde.svg?v=2" width="49%" alt="Le Monde d'Ernest, portfolio en ligne : portfolio et blog en français et en anglais, avec une version jeu, une île 3D à explorer et 5 boss. C# Blazor, Three.js, xUnit." /></a>
-  <img src="./assets/exp-stage-mydil.svg?v=2" width="49%" alt="InfraHub et NAS, stage chez MyDil d'avril à juin 2026 : plateforme de tickets avec rôles et escalade, et NAS auto-hébergé déployé seul, 99,9 % de disponibilité mesurée." />
+  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg?v=3" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. 4 commerces testeurs, synchronisation hors connexion." /></a>
+  <a href="https://metrics-services.vercel.app"><img src="./assets/exp-metrics.svg?v=3" width="49%" alt="Metrics AI, IA, en ligne : tuteur IA pour la création de contenus. Claude API, Next.js, FastAPI, Three.js." /></a>
+  <a href="https://cascade-arena.web.app"><img src="./assets/exp-cascade.svg?v=3" width="49%" alt="Cascade Arena, jeu, en ligne : apprendre le CSS en jouant. 1 050 niveaux, 25 cours, arène contre des bots, classement Elo." /></a>
+  <a href="https://github.com/ernestjesutinafaton-maker/readme-start"><img src="./assets/exp-readme.svg?v=3" width="49%" alt="readme-start, outil en ligne de commande publié sur npm : génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance." /></a>
+  <a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/exp-monde.svg?v=3" width="49%" alt="Le Monde d'Ernest, portfolio en ligne : portfolio et blog en français et en anglais, avec une version jeu, une île 3D à explorer et 5 boss. C# Blazor, Three.js, xUnit." /></a>
+  <img src="./assets/exp-stage-mydil.svg?v=3" width="49%" alt="InfraHub et NAS, stage chez MyDil d'avril à juin 2026 : plateforme de tickets avec rôles et escalade, et NAS auto-hébergé déployé seul, 99,9 % de disponibilité mesurée." />
 </p>
 
 <br/>
