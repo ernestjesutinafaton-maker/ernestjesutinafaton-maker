@@ -238,7 +238,7 @@ def banner():
     s.add('<rect x="40" y="230" width="420" height="110" fill="url(#nameg)" mask="url(#mname)"/>')
     s.text(60, 372, "Développeur web, mobile & systèmes", 23, "sg", 400, C["ink"])
     s.text(60, 402, "Bachelor Informatique B2 · EPSI Lyon · BTS SIO SLAM 2027", 14, "jb", 400, C["muted"])
-    pill(s, 60, 424, "DISPONIBLE · STAGE DE 4 À 5 SEMAINES", C["green"])
+    pill(s, 60, 424, "DISPONIBLE · STAGE DE 2 MOIS", C["green"])
 
     # orbites (atome) derrière le réseau
     cx, cy = 870, 240
@@ -320,13 +320,13 @@ def buttons():
 
 def stage():
     W, H = 1200, 300
-    s = Svg(W, H, "Stage recherché : 4 à 5 semaines, en développement ou en systèmes et réseaux, à Lyon. "
+    s = Svg(W, H, "Stage recherché : 2 mois, en développement ou en systèmes et réseaux, à Lyon. "
                   "Contact : ernestjesutinafaton@gmail.com")
     frame(s, 0, 0, W, H, 20, ("85%", "50%", "45%", C["green"]))
     s.text(40, 46, "PROTOCOLE · STAGE RECHERCHÉ", 13, "jb", 700, C["cyan"], ls=3)
-    s.text(40, 112, "Stage de 4 à 5 semaines", 50, "sg", 700, C["ink"], ls=-1)
+    s.text(40, 112, "Stage de 2 mois", 50, "sg", 700, C["ink"], ls=-1)
     s.text(40, 150, "en développement ou en systèmes & réseaux", 22, "sg", 400, C["muted"])
-    fields = [("DURÉE", "4 à 5 semaines"), ("DOMAINE", "Dev · Systèmes & réseaux"),
+    fields = [("DURÉE", "2 mois"), ("DOMAINE", "Dev · Systèmes & réseaux"),
               ("LIEU", "Lyon"), ("CONTACT", "ernestjesutinafaton@gmail.com")]
     for i, (k, v) in enumerate(fields):
         x, y = 40 + (i % 2) * 330, 200 + (i // 2) * 58
