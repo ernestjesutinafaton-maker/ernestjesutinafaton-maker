@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg?v=6" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 4 à 5 semaines." /></a>
+<a href="https://ernestjesutinafaton-maker.github.io"><img src="./assets/banner.svg?v=7" width="100%" alt="Ernest Afaton, développeur web, mobile et systèmes, Bachelor Informatique B2 à l'EPSI Lyon. Disponible pour un stage de 2 mois." /></a>
 
 <br/><br/>
 
@@ -13,7 +13,7 @@
 
 <br/>
 
-<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/stage.svg?v=2" width="100%" alt="Stage recherché : 4 à 5 semaines, en développement ou en systèmes et réseaux, à Lyon. Contact : ernestjesutinafaton@gmail.com" /></a>
+<a href="mailto:ernestjesutinafaton@gmail.com"><img src="./assets/stage.svg?v=3" width="100%" alt="Stage recherché : 2 mois, en développement ou en systèmes et réseaux, à Lyon. Contact : ernestjesutinafaton@gmail.com" /></a>
 
 <br/><br/>
 

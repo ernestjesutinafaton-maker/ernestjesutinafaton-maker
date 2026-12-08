@@ -120,7 +120,7 @@ def border(s, w, h, r=14):
 
 def banner():
     W, H = 1200, 520
-    s = Svg(W, H, "Ernest Afaton, développeur web, mobile et systèmes. Disponible pour un stage de 4 à 5 semaines.")
+    s = Svg(W, H, "Ernest Afaton, développeur web, mobile et systèmes. Disponible pour un stage de 2 mois.")
     frame(s, W, H, 18)
     s.add('<g clip-path="url(#clip)">')
     s.defs.append(f'<radialGradient id="bgl" cx="930" cy="190" r="520" gradientUnits="userSpaceOnUse">'
@@ -136,7 +136,7 @@ def banner():
     s.text(52, 290, "ERNEST", 210, "bn", 400, INK, ls=2)
     s.text(52, 448, "AFATON", 210, "bn", 400, "none", ls=2, attrs='stroke="#fafafa" stroke-width="2.4"')
     s.text(58, 112, "DÉVELOPPEUR WEB · MOBILE · SYSTÈMES", 15, "st", 400, MUTED, ls=3)
-    pill(s, 58, 470, "DISPONIBLE · STAGE DE 4 À 5 SEMAINES", GREEN)
+    pill(s, 58, 470, "DISPONIBLE · STAGE DE 2 MOIS", GREEN)
     s.save("banner.svg")
 
 
