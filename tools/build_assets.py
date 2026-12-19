@@ -490,7 +490,7 @@ ELEMENTS = [
     ("web", "Vu", "Vue"), ("web", "Sf", "Symfony"), ("web", "Lv", "Laravel"), ("web", "No", "Node.js"),
     ("web", "Ex", "Express"), ("web", "Ns", "NestJS"), ("web", "Fl", "Flask"), ("web", "Dj", "Django"),
     ("web", "Fa", "FastAPI"), ("web", "Tw", "Tailwind"), ("web", "Th", "Three.js"), ("web", "Vi", "Vite"),
-    ("web", "Rn", "React Nat."), ("web", "Xp", "Expo"), ("web", "Ta", "Tauri"),
+    ("web", "Rn", "React Nat."), ("web", "Xp", "Expo"),
     ("data", "Pg", "PostgreSQL"), ("data", "My", "MySQL"), ("data", "Sq", "SQLite"),
     ("data", "Sb", "Supabase"), ("data", "Fb", "Firebase"), ("data", "Pw", "PowerSync"),
     ("sys", "Lx", "Linux"), ("sys", "Wn", "Windows"), ("sys", "Dk", "Docker"), ("sys", "Ad", "Active Dir"),
@@ -508,6 +508,7 @@ def periodic():
     y0 = 28
     slots = [(0, 0), (0, 17)] + [(r, c) for r in (1, 2) for c in (0, 1, *range(12, 18))] \
         + [(r, c) for r in (3, 4) for c in range(18)]
+    slots = slots[:-1]  # dernière case vide : 52 éléments depuis le retrait de Tauri
     assert len(slots) == len(ELEMENTS) + 1, (len(slots), len(ELEMENTS))
     W, H = 1200, y0 + 5 * (TH + G) + 28 + TH + 70
     names = ", ".join(n for _, _, n in ELEMENTS + F_BLOCK)

@@ -22,7 +22,7 @@
 <a href="https://ecopay-services.vercel.app"><img src="./assets/exp-ecopay.svg?v=4" width="100%" alt="ÉcoPay, SaaS en test : gestion et encaissement des frais de scolarité des écoles privées d'Afrique de l'Ouest par Mobile Money. 7 pays, 5 testeurs actifs. Next.js, TypeScript, Supabase, PostgreSQL, FedaPay, CinetPay." /></a>
 
 <p align="center">
-  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg?v=4" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. 4 commerces testeurs, synchronisation hors connexion." /></a>
+  <a href="https://boutik-services.vercel.app"><img src="./assets/exp-boutik.svg?v=4" width="49%" alt="Boutik, mobile, en test : caisse, stock et ventes à crédit pour les commerces, sur Android, et sur iPhone et ordinateur par le web. 4 commerces testeurs, synchronisation hors connexion." /></a>
   <a href="https://metrics-services.vercel.app"><img src="./assets/exp-metrics.svg?v=4" width="49%" alt="Metrics AI, IA, en ligne : tuteur IA pour la création de contenus. Claude API, Next.js, FastAPI, Three.js." /></a>
   <a href="https://cascade-arena.web.app"><img src="./assets/exp-cascade.svg?v=4" width="49%" alt="Cascade Arena, jeu, en ligne : apprendre le CSS en jouant. 1 050 niveaux, 25 cours, arène contre des bots, classement Elo." /></a>
   <a href="https://github.com/ernestjesutinafaton-maker/readme-start"><img src="./assets/exp-readme.svg?v=4" width="49%" alt="readme-start, outil en ligne de commande publié sur npm : génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance." /></a>
@@ -34,7 +34,7 @@
 
 <img src="./assets/title-tableau.svg?v=2" width="100%" alt="Tableau périodique des compétences" />
 
-<img src="./assets/periodic.svg?v=2" width="100%" alt="Compétences. IA et IoT : Claude API, MCP, Raspberry Pi, Arduino. Langages : HTML, CSS, JavaScript, TypeScript, C#, PHP, Python, Java, Bash, PowerShell. Web et mobile : Blazor, React, Next.js, Angular, Vue, Symfony, Laravel, Node.js, Express, NestJS, Flask, Django, FastAPI, Tailwind, Three.js, Vite, React Native, Expo, Tauri. Données : PostgreSQL, MySQL, SQLite, Supabase, Firebase, PowerSync. Systèmes et réseaux : Linux, Windows, Docker, Active Directory, Cisco, VRRP, Squid, GLPI, Tailscale, OpenMediaVault, Nextcloud. Outils : Git, GitHub Actions, Vercel. Méthodes et tests : Scrum, UML, GitHub Projects, Vitest, PHPUnit, impression 3D." />
+<img src="./assets/periodic.svg?v=3" width="100%" alt="Compétences. IA et IoT : Claude API, MCP, Raspberry Pi, Arduino. Langages : HTML, CSS, JavaScript, TypeScript, C#, PHP, Python, Java, Bash, PowerShell. Web et mobile : Blazor, React, Next.js, Angular, Vue, Symfony, Laravel, Node.js, Express, NestJS, Flask, Django, FastAPI, Tailwind, Three.js, Vite, React Native, Expo. Données : PostgreSQL, MySQL, SQLite, Supabase, Firebase, PowerSync. Systèmes et réseaux : Linux, Windows, Docker, Active Directory, Cisco, VRRP, Squid, GLPI, Tailscale, OpenMediaVault, Nextcloud. Outils : Git, GitHub Actions, Vercel. Méthodes et tests : Scrum, UML, GitHub Projects, Vitest, PHPUnit, impression 3D." />
 
 <br/>
 
