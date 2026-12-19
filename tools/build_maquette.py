@@ -235,7 +235,7 @@ def card(key, num, tag, status, color, name, variant, desc, metric, cap, link):
 GROUPS = [
     ("IA & IOT", LIME, "Claude API · MCP · Raspberry Pi · Arduino"),
     ("LANGAGES", CYAN, "HTML · CSS · JavaScript · TypeScript · C# · PHP · Python · Java · Bash · PowerShell"),
-    ("WEB & MOBILE", BLUE, "Blazor · React · Next.js · Angular · Vue · Symfony · Laravel · Node.js · Express · NestJS · Flask · Django · FastAPI · Tailwind · Three.js · Vite · React Native · Expo · Tauri"),
+    ("WEB & MOBILE", BLUE, "Blazor · React · Next.js · Angular · Vue · Symfony · Laravel · Node.js · Express · NestJS · Flask · Django · FastAPI · Tailwind · Three.js · Vite · React Native · Expo"),
     ("DONNÉES", AMBER, "PostgreSQL · MySQL · SQLite · Supabase · Firebase · PowerSync"),
     ("SYSTÈMES & RÉSEAUX", RED, "Linux · Windows · Docker · Active Directory · Cisco · VRRP · Squid · GLPI · Tailscale · OpenMediaVault · Nextcloud"),
     ("OUTILS & MÉTHODES", PINK, "Git · GitHub Actions · Vercel · Scrum · UML · Vitest · PHPUnit · impression 3D"),
