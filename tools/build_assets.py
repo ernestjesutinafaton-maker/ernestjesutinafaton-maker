@@ -653,10 +653,6 @@ def signal():
     s.add("".join(cells))
     gh_ = 7 * (CELL + GAP) - GAP
     s.defs.append(f'<clipPath id="hm"><rect x="{gx}" y="{gy}" width="{width}" height="{gh_}"/></clipPath>')
-    s.defs.append(f'<linearGradient id="scan"><stop offset="0" stop-color="{HOT}" stop-opacity="0"/>'
-                  f'<stop offset="1" stop-color="{HOT}" stop-opacity=".5"/></linearGradient>')
-    s.add(f'<g clip-path="url(#hm)"><rect y="{gy}" width="80" height="{gh_}" fill="url(#scan)">'
-          f'<animate attributeName="x" from="{gx - 80}" to="{gx + width}" dur="7s" repeatCount="indefinite"/></rect></g>')
 
     lx = W - 40 - 5 * 22 - 60
     s.text(lx - 8, gy + gh_ + 28, "moins", 10, "jb", 400, C["dim"], "end")
