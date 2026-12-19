@@ -87,6 +87,7 @@
 | **Framework PHP « Wonka »** | Site reconstruit avec un framework écrit sans librairie (MVC). | — |
 | **TodoList Symfony** | Gestion de tâches multi-utilisateurs (Symfony, Doctrine, Twig). | [Dépôt](https://github.com/ernestjesutinafaton-maker/Task_Manager) |
 | **Évaluation Symfony B2** | Agenda d'événements : entités, formulaires, sécurité. | [1](https://github.com/ernestjesutinafaton-maker/eval_b2_symfony) · [2](https://github.com/ernestjesutinafaton-maker/eval_b2_symfony_2) |
+| **Env Guard (Secure_ENV)** | Vérificateur pre-commit en Python : variables d'environnement oubliées et secrets écrits en dur, sans dépendance. | [Dépôt](https://github.com/ernestjesutinafaton-maker/Secure_ENV) |
 | **Budget Étudiant** | Suivi de dépenses testé (Angular, RxJS, Vitest). | [Dépôt](https://github.com/ernestjesutinafaton-maker/Budget-Etu) |
 | **RPG Re:Zero** | Mini jeu de rôle dans le navigateur (DOM, événements). | [Dépôt](https://github.com/ernestjesutinafaton-maker/RPG-REZERO) |
 | **TP réseaux** | HSRP, VRRP + Keepalived, Squid, GLPI, Active Directory, PowerShell. | — |
