@@ -185,7 +185,6 @@ def card(key, num, tag, status, color, name, char, opts, desc, metric, cap, link
     for i, line in enumerate(desc):
         s.text(28, d0 + i * 20, line, 14.5, "sg", 400, TEXT)
     s.text(28, d0 + 46, link, 11, "jb", 400, color, ls=1)
-    s.add(f'<line x1="28" y1="262" x2="{W - 28}" y2="262" stroke="#262626"/>')
     s.text(28, 312, metric, 52, "bn", 400, color, attrs=GLOW)
     s.text(28, 336, cap, 11, "st", 400, INK, ls=2)
     s.save("exp-stage-mydil.svg" if key == "mydil" else f"exp-{key}.svg")
