@@ -44,6 +44,36 @@
 
 <br/>
 
+<img src="./assets/title-journal.svg?v=1" width="100%" alt="Journal : dernières versions et derniers articles" />
+
+<!-- journal starts -->
+<table>
+<tr>
+<td valign="top" width="44%">
+
+<b>Dernières versions</b><br/><br/>
+<a href="https://github.com/ernestjesutinafaton-maker/Boutik-presentation/releases/tag/v1.0.3"><b>Boutik</b> v1.0.3</a> · 19.12.2026<br/>
+<a href="https://github.com/ernestjesutinafaton-maker/readme-start/releases/tag/v0.1.1"><b>readme-start</b> v0.1.1</a> · 17.11.2026<br/>
+<a href="https://github.com/ernestjesutinafaton-maker/Boutik-presentation/releases/tag/v1.0.2"><b>Boutik</b> v1.0.2</a> · 01.11.2026
+
+</td>
+<td valign="top" width="56%">
+
+<b>Derniers articles du Journal</b><br/><br/>
+<a href="https://ernestjesutinafaton-maker.github.io/journal/bienvenue-sur-mon-ile"><b>Bienvenue sur mon île</b></a> · 17.11.2026<br/>
+<sub>Pourquoi mon portfolio est devenu une île en 3D à explorer, et comment elle est construite.</sub><br/>
+<a href="https://ernestjesutinafaton-maker.github.io/journal/boutik-une-caisse-sans-internet"><b>Boutik : une caisse qui marche sans internet</b></a> · 12.11.2026<br/>
+<sub>Comment construire une application de caisse qui continue de fonctionner quand le réseau tombe, puis se resynchronise toute seule.</sub><br/>
+<a href="https://ernestjesutinafaton-maker.github.io/journal/un-pc-d-ecole-devenu-nas"><b>Un PC d'école devenu serveur NAS</b></a> · 05.11.2026<br/>
+<sub>Stockage, cloud privé et accès à distance sécurisé sur un simple ordinateur, avec OpenMediaVault, Docker, Nextcloud et Tailscale.</sub>
+
+</td>
+</tr>
+</table>
+<!-- journal ends -->
+
+<br/>
+
 <details>
 <summary><b>Parcours, formation et certifications</b></summary>
 

@@ -701,7 +701,8 @@ def main():
         "cards": lambda: [card(*c) for c in CARDS], "periodic": periodic, "footer": footer,
         "titles": lambda: [title("experiences", "01", "Expériences"),
                            title("tableau", "02", "Tableau périodique"),
-                           title("signal", "03", "Signal")],
+                           title("signal", "03", "Signal"),
+                           title("journal", "04", "Journal")],
         "signal": signal,
     }
     for name, job in jobs.items():
